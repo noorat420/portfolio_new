@@ -79,13 +79,13 @@ docs/                    project spec and references
 ### Typography: exactly two fonts
 
 - **Manrope** (`font-display`): all headlines and body. Headlines: weight 800, tracking `-0.045em`, line-height `0.95`.
-- **JetBrains Mono** (`font-mono`): labels, nav links, buttons, tags, index numbers. Always uppercase, tracking `0.25em`, 11 to 12px.
+- **JetBrains Mono** (`font-mono`): labels, nav links, buttons, tags, index numbers. Always uppercase, tracking `0.25em`, 11 to 12px (`.label` utility). Exception: `Tag` pills use 10px with `0.2em` tracking.
 
 ### Signature patterns
 
 - **Section header**: cyan mono label `0X / NAME` → giant title ending in a cyan period → muted subtext right-aligned on desktop. Use `SectionHeader`.
 - **Cyan period**: every section title ends with `<span className="text-accent">.</span>`.
-- **Accordion rows** (Work, Experience): index | big title | outlined pill `Tag` | plus icon, separated by hairlines. Use `AccordionRow`. One row open at a time.
+- **Accordion rows** (Work, Experience): index | big title | outlined pill `Tag` (1px `border-ink/25`, turns cyan on row hover, never wraps) | plus icon, separated by hairlines. Use `AccordionRow`. One row open at a time.
 - **Buttons**: rectangular (2px radius), 56px tall, mono uppercase label + arrow icon. Use `Button` (`variant="primary" | "secondary"`).
 - **Structure**: hairline borders and vertical grid lines, not cards with shadows. No `shadow-*` classes.
 - **Outlined text**: `.outline-text` utility (transparent fill, 1px stroke).

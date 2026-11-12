@@ -1,12 +1,109 @@
 @import 'tailwindcss';
 
+/* ---------------------------------------------------------------------------
+   Design tokens. Exactly three colours and two fonts (see AGENTS.md).
+   Tailwind's default palette is cleared so no other colour can be used.
+--------------------------------------------------------------------------- */
 @theme {
-  --font-display: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  /* Colours: use opacity modifiers for variants (text-ink/60, border-ink/20) */
+  --color-*: initial;
+  --color-bg: #070b14; /* page background → bg-bg */
+  --color-ink: #f4f6fa; /* all text, primary buttons, hairlines → text-ink */
+  --color-accent: #4cc9f0; /* labels, title period, focus, hover → text-accent */
+
+  /* Fonts: Manrope for headlines and body, JetBrains Mono for labels */
+  --font-*: initial;
+  --font-display: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif; /* font-display */
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace; /* font-mono */
+
+  /* Type scale helpers used by the .title and .label utilities */
+  --tracking-display: -0.045em; /* headline tracking → tracking-display */
+  --tracking-label: 0.25em; /* mono label tracking → tracking-label */
+  --leading-display: 0.95; /* headline line height → leading-display */
+
+  /* Shape and layout */
+  --radius-btn: 2px; /* button corners → rounded-btn */
+  --container-page: 1440px; /* page max width → max-w-page, used by .shell */
+
+  /* Motion: default easing, mirrors Framer Motion's [0.22, 1, 0.36, 1] → ease-calm */
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
-  body {
-    @apply font-display;
+  html {
+    color-scheme: dark;
   }
+
+  body {
+    @apply bg-bg font-display text-ink antialiased;
+  }
+
+  ::selection {
+    @apply bg-accent text-bg;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Named utilities
+--------------------------------------------------------------------------- */
+
+/* Centred page column: 1440px max, 20px gutters on mobile, 60px on desktop */
+@utility shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container-page);
+  padding-inline: 1.25rem;
+
+  @media (width >= 64rem) {
+    padding-inline: 60px;
+  }
+}
+
+/* Headline type: Manrope 800, tight tracking and leading */
+@utility title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-display);
+}
+
+/* Mono label: nav links, buttons, tags, index numbers */
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  line-height: 1;
+  text-transform: uppercase;
+
+  @media (width >= 48rem) {
+    font-size: 12px;
+  }
+}
+
+/* Transparent fill with a 1px ink stroke */
+@utility outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-ink);
+}
+
+/* Hairline divider colour (ink at 10%); pair with border-t / border-b / border-l */
+@utility hairline {
+  border-color: color-mix(in oklab, var(--color-ink) 10%, transparent);
+}
+
+/* Visible keyboard focus ring in the accent colour */
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* 3% film-grain overlay; apply to a fixed, full-screen, aria-hidden element */
+@utility grain {
+  pointer-events: none;
+  background-image: url('./assets/noise.png');
+  background-size: 128px 128px;
+  opacity: 0.03;
 }
