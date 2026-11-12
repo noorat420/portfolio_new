@@ -21,16 +21,6 @@ export const profile = {
     'I hold a Bachelor of Science in Physics from the University of Calicut.',
   ],
 
-  education: [
-    {
-      institution: 'University of Calicut',
-      degree: 'Bachelor of Science in Physics',
-      start: 'Jun 2013',
-      end: 'Mar 2016',
-      location: 'Calicut, Kerala',
-    },
-  ],
-
   // Contact
   email: 'noora_thanari@outlook.com',
   resume: '/Noora_T_Resume.pdf',

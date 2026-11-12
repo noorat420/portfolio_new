@@ -1,4 +1,4 @@
-// Experience section. Real roles only, most recent first. Source: resume.
+// Experience section: roles (most recent first) and education. Source: resume.
 
 export const experience = [
   {
@@ -20,5 +20,17 @@ export const experience = [
       'Used Git for version control and took part in stand-ups and sprint planning.',
     ],
     stack: ['React', 'Next.js', 'Material UI', 'Bootstrap', 'Django', 'Flask', 'Git'],
+  },
+]
+
+export const education = [
+  {
+    slug: 'calicut-bsc-physics',
+    institution: 'University of Calicut',
+    degree: 'B.Sc. Physics',
+    type: 'Education',
+    start: '2013',
+    end: '2016',
+    location: 'Calicut, Kerala',
   },
 ]
