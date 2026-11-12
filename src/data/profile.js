@@ -27,6 +27,8 @@ export const profile = {
 
   // Media (files live in public/ and src/assets/)
   photo: { alt: 'Portrait of Noora T' },
+  // Hero loop: 10s seamless cut of Pexels video 36330641 ("Mesmerizing Abstract
+  // Teal Energy Animation"), Pexels licence (free commercial use, no attribution).
   heroVideo: '/hero-loop.mp4',
   heroPoster: '/hero-poster.webp',
 
