@@ -1,67 +1,60 @@
-// Toolkit section: six groups. Every item appears in the resume (Technical
-// Skills or project/experience bullets). Icons: react-icons Simple Icons (`si`)
-// for brands, Lucide (`lu`) where no brand icon exists. All names verified
-// against react-icons 5.7.
+// The 10 core skills shown in the right-hand column of the home split.
+// Every item comes from the CV. Icons: react-icons Lucide (`lu`) names, all
+// verified against react-icons 5.7. The icon disc colour (sage/terracotta)
+// is chosen by the component, not stored here.
 
 export const skills = [
   {
-    group: 'Frontend',
-    items: [
-      { name: 'React', icon: 'SiReact' },
-      { name: 'Next.js', icon: 'SiNextdotjs' },
-      { name: 'JavaScript (ES6+)', icon: 'SiJavascript' },
-      { name: 'TypeScript', icon: 'SiTypescript' },
-      { name: 'HTML5', icon: 'SiHtml5' },
-    ],
+    title: 'React.js & Next.js',
+    description: 'Responsive interfaces, dashboards & component architecture',
+    icon: 'LuAtom',
   },
   {
-    group: 'UI & Styling',
-    items: [
-      { name: 'Tailwind CSS', icon: 'SiTailwindcss' },
-      { name: 'Material UI', icon: 'SiMui' },
-      { name: 'Bootstrap', icon: 'SiBootstrap' },
-      { name: 'CSS3', icon: 'SiCss' },
-      { name: 'SCSS', icon: 'SiSass' },
-    ],
+    title: 'Tailwind CSS & UI Frameworks',
+    description: 'Modern styling with Material UI, Bootstrap & SCSS',
+    icon: 'LuPalette',
   },
   {
-    group: 'State',
-    items: [
-      { name: 'Redux', icon: 'SiRedux' },
-      { name: 'Context API', icon: 'LuLayers' },
-    ],
+    title: 'Python, Django & Flask',
+    description: 'Full-stack web apps, auth, RBAC & RESTful APIs',
+    icon: 'LuTerminal',
   },
   {
-    group: 'Backend',
-    items: [
-      { name: 'Python', icon: 'SiPython' },
-      { name: 'Django', icon: 'SiDjango' },
-      { name: 'Flask', icon: 'SiFlask' },
-      { name: 'FastAPI', icon: 'SiFastapi' },
-      { name: 'REST APIs', icon: 'LuNetwork' },
-      { name: 'JWT Auth', icon: 'SiJsonwebtokens' },
-    ],
+    title: 'PostgreSQL & Databases',
+    description: 'Relational modeling, Neon Postgres & MongoDB',
+    icon: 'LuDatabase',
   },
   {
-    group: 'Data & Cloud',
-    items: [
-      { name: 'PostgreSQL', icon: 'SiPostgresql' },
-      { name: 'Neon', icon: 'SiNeon' },
-      { name: 'AWS', icon: 'LuCloud' },
-      { name: 'Vercel', icon: 'SiVercel' },
-      { name: 'Render', icon: 'SiRender' },
-    ],
+    title: 'AI & Agentic Coding Tools',
+    description: 'Claude (Claude Code), Cursor & OpenAI API workflows',
+    icon: 'LuBot',
   },
   {
-    group: 'Workflow',
-    items: [
-      { name: 'Git', icon: 'SiGit' },
-      { name: 'GitHub', icon: 'SiGithub' },
-      { name: 'Vite', icon: 'SiVite' },
-      { name: 'Agile / Scrum', icon: 'LuIterationCw' },
-    ],
+    title: 'Prompt Engineering',
+    description: 'Structured prompts & LLM-assisted development',
+    icon: 'LuMessageSquareText',
+  },
+  {
+    title: 'AI Evaluation & Data Annotation',
+    description: 'SERP intent evaluation, multimodal & ground-truth QA',
+    icon: 'LuScanSearch',
+  },
+  {
+    title: 'APIs & Integrations',
+    description: 'REST APIs, Twilio WhatsApp webhooks & state management (Redux/Context)',
+    icon: 'LuPlug',
+  },
+  {
+    title: 'Cloud & Deployment',
+    description: 'Vercel, Render, PythonAnywhere, AWS & Git/GitHub',
+    icon: 'LuCloud',
+  },
+  {
+    title: 'Agile & Project Delivery',
+    description: 'Jira workflows, requirement gathering & end-to-end launch',
+    icon: 'LuSquareKanban',
   },
 ]
 
-// Listed on the resume; not rendered as toolkit tiles.
+// Listed on the CV; not rendered as skill items.
 export const softSkills = ['Problem-solving', 'Teamwork', 'Communication']

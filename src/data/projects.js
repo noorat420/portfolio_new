@@ -1,77 +1,69 @@
-// Real projects from the resume. The Work section renders this list in order;
-// the entry with `defaultOpen: true` starts expanded.
-// `image`, `liveUrl` and `repoUrl` are null when the project has none — the UI
-// must hide those parts rather than render a broken link or image.
+// Projects from the CV. The home page shows the `featured` ones (max 3,
+// sorted by `featuredOrder`; numbering 01, 02, … comes from that order).
+// /projects shows every entry; its filter categories come from `category`.
+//
+// To add the third featured project later: add an entry here with
+// `featured: true, featuredOrder: 3`. Nothing else needs to change.
+//
+// `image`, `liveUrl` and `repoUrl` are null when missing; the UI hides those
+// parts (an image slot shows a "TODO: Replace with project image" placeholder).
+// `imagePosition` is the CSS object-position used when the image is cropped
+// to the 16:10 card (default 'center'). Images: WebP, max 1600px wide, < 200KB,
+// in public/projects/ (originals are kept in docs/source-images/).
 
 export const projects = [
   {
-    slug: 'docappointments',
-    title: 'Doctor Appointment Booking System',
-    tag: 'Full stack',
-    defaultOpen: true,
+    slug: 'meherzel',
+    title: 'Meherzel',
+    category: 'Full stack',
+    categoryLines: ['Jewelry e-commerce', '& WhatsApp commerce'], // 2 short lines under the name
+    featured: true,
+    featuredOrder: 1,
     summary:
-      'A production doctor appointment platform with patient and doctor roles, transaction-safe slot booking and automated email notifications.',
+      'A full-stack jewelry e-commerce platform with a browser-based wishlist and automated WhatsApp order generation in place of a traditional cart and payment gateway.',
     highlights: [
-      'JWT authentication with role-based access for patients and doctors.',
-      'Transaction-safe booking logic that prevents double booking of time slots.',
-      'Booking and cancellation emails via Resend; deployed on Vercel, Render and Neon PostgreSQL.',
+      'Frictionless browser-based wishlist that turns into a ready-to-send WhatsApp order.',
+      'Reactive catalog filtering with HTMX and Alpine.js; public endpoints protected by CSRF validation, honeypots and per-IP rate limiting (django-ratelimit).',
+      'Customized Django Unfold admin with Owner/Staff RBAC, 2FA (django-otp), login lockout (django-axes) and stock deduction on order confirmation.',
     ],
-    stack: ['React', 'Vite', 'Flask', 'PostgreSQL', 'JWT', 'Resend'],
-    image: null,
-    liveUrl: 'https://www.docappointments.in',
-    apiUrl: 'https://api.docappointments.in',
-    repoUrl: 'https://github.com/noorat420/Doctor_Appoinment_Booking_System_backend',
-  },
-  {
-    slug: 'mall-mira',
-    title: 'Mall Mira',
-    tag: 'Frontend',
-    defaultOpen: false,
-    summary:
-      'An e-commerce storefront with product listings, a shopping cart and a responsive UI, built with Next.js and TypeScript.',
-    highlights: [
-      'Product listing and shopping cart flows built in Next.js with TypeScript.',
-      'Reusable component library and Next.js image optimisation for fast navigation.',
-      'Responsive interface that works across all device sizes; deployed on Vercel.',
-    ],
-    stack: ['Next.js', 'TypeScript', 'Vercel'],
-    image: null,
-    liveUrl: null,
-    repoUrl: null, // TODO: github.com/noorat420/mall_mitra_next_ts returns 404 — make public or confirm none
-  },
-  {
-    slug: 'cuteora',
-    title: 'Cuteora',
-    tag: 'Full stack',
-    defaultOpen: false,
-    summary:
-      'A complete Django e-commerce application with product management, shopping cart, user authentication and a Bootstrap frontend.',
-    highlights: [
-      'Product management, shopping cart and user authentication built in Django.',
-      'Admin dashboard with full CRUD for products, categories and users.',
-      'Secure authentication workflows and a responsive Bootstrap frontend.',
-    ],
-    stack: ['Django', 'Python', 'Bootstrap'],
-    image: null,
-    liveUrl: null,
-    repoUrl: null, // TODO: github.com/noorat420/cuteora_django_app returns 404 — make public or confirm none
-  },
-  {
-    slug: 'admin-dashboard',
-    title: 'Admin Dashboard',
-    tag: 'Frontend',
-    defaultOpen: false,
-    summary:
-      'A responsive admin dashboard built with Next.js and Material UI for day-to-day operations and data management.',
-    // TODO: resume has one line on this project — confirm or replace these highlights
-    highlights: [
-      'Built with Next.js and Material UI (MUI) during the Upcode Software Labs internship.',
-      'Responsive layout that works on desktop and mobile.',
-      'Data management views that streamline operational workflows.',
-    ],
-    stack: ['Next.js', 'Material UI', 'React'],
-    image: null,
-    liveUrl: null,
+    stack: ['Django 6', 'PostgreSQL', 'HTMX', 'Alpine.js', 'Tailwind CSS'],
+    image: '/projects/meherzel.webp', // 1600×700 home-page screenshot
+    imageAlt:
+      'Meherzel home page: a jewelry box with a pendant and earrings beside the headline "Made to shine, made for you"',
+    imagePosition: 'left center', // the wide shot is cropped to 16:10; keep logo and headline in frame
+    liveUrl: 'https://meherzel.onrender.com/',
     repoUrl: null,
   },
+  {
+    slug: 'docappointment',
+    title: 'DocAppointment',
+    category: 'Full stack',
+    categoryLines: ['Clinic appointment', 'booking platform'],
+    featured: true,
+    featuredOrder: 2,
+    summary:
+      'A full-stack clinic booking platform with three role-based portals: patients book and cancel visits, clinic managers run doctors, schedules and bookings, and doctors see a read-only schedule up to 30 days ahead.',
+    highlights: [
+      'Flask REST API with JWT auth and per-role route guards; booking is safe under concurrent requests and follows the clinic timezone.',
+      'Per-IP rate limiting (Flask-Limiter), Alembic migrations and a pytest suite.',
+      'Twilio WhatsApp confirmations and cancellations with signed delivery-status webhooks, plus OTP password resets that are hashed, expiring and attempt-limited.',
+      'React 19 frontend with Tailwind CSS, React Hook Form and Zod, including a bulk slot generator and a weekly slot grid. Deployed on Render, Vercel and Neon.',
+    ],
+    stack: ['Flask', 'PostgreSQL (Neon)', 'React 19', 'Tailwind CSS', 'Twilio WhatsApp'],
+    image: '/projects/docappointment.webp', // 1600×1000 patient home screenshot
+    imageAlt:
+      'DocAppointment patient home with a doctor search bar, specialty shortcuts and a next-appointment card',
+    imagePosition: 'center top',
+    liveUrl: 'https://doctor-appoinment-booking-system-blue.vercel.app/',
+    repoUrl: 'https://github.com/noorat420/Doctor_Appoinment_Booking_System_backend',
+  },
 ]
+
+// Featured projects for the home page, in display order (max 3).
+export const featuredProjects = projects
+  .filter((project) => project.featured)
+  .sort((a, b) => a.featuredOrder - b.featuredOrder)
+  .slice(0, 3)
+
+// Filter categories for /projects, in first-seen order.
+export const projectCategories = [...new Set(projects.map((project) => project.category))]
