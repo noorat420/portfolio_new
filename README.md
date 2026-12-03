@@ -1,8 +1,11 @@
 # Noora T — Portfolio
 
-Single-page personal portfolio for Noora T, Full Stack Developer.
+Personal portfolio for Noora T: Full Stack Developer | AI Evaluation & Data Annotation | Python & React.
 
-Built with Vite + React 18. See [AGENTS.md](AGENTS.md) for the stack, design system and coding conventions.
+A warm editorial design with two views: the home page (`/`) and an All Projects page (`/projects`).
+Built with Vite, React 18, Tailwind CSS v4 and Framer Motion, and deployed on Vercel.
+
+See [claude.md](claude.md) for the design system, file layout and coding conventions, and [tasks.md](tasks.md) for the redesign plan.
 
 ## Getting started
 
@@ -15,10 +18,22 @@ npm run lint         # ESLint
 npm run format       # Prettier
 ```
 
-## Environment variables
+No environment variables are needed.
 
-Copy `.env.example` to `.env` and fill in the values. Never commit `.env`.
+## Updating content
 
-| Name                 | Purpose                    |
-| -------------------- | -------------------------- |
-| `VITE_WEB3FORMS_KEY` | Web3Forms contact form key |
+All text, links and images come from `src/data/`, so content changes never touch components.
+
+| To change | Edit |
+| --- | --- |
+| Name, intro, contact details, hero image, CV path | `src/data/profile.js` |
+| Projects (add a third featured one with `featured: true, featuredOrder: 3`) | `src/data/projects.js` |
+| The 10 skills | `src/data/skills.js` |
+| Experience, education, certifications | `src/data/experience.js` |
+| Headings, labels, quote, footer text | `src/data/sections.js` |
+
+Files in `public/`:
+
+- `hero.jpg`: hero image
+- `projects/*.webp`: project screenshots (WebP, max 1600px wide, under 200KB)
+- `NOORA_T_Resume.pdf`: the CV download

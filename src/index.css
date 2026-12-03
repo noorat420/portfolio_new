@@ -1,1 +1,175 @@
-/* Global styles. Tailwind import and @theme tokens are added in the styling setup task. */
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   Design tokens: warm editorial palette sampled from
+   docs/reference/layout-reference.jpg (see claude.md). Tailwind's default
+   palette and fonts are cleared so only these tokens can be used.
+--------------------------------------------------------------------------- */
+@theme {
+  /* Colours: use opacity modifiers for variants (text-ink/70, border-ink/15) */
+  --color-*: initial;
+  --color-cream: #f4eee6; /* page background, cards → bg-cream */
+  --color-sand: #e6ddd1; /* tinted bands, placeholders → bg-sand */
+  --color-ink: #3b2f2a; /* body text, dark headings, hairlines → text-ink */
+  --color-accent: #a9532f; /* terracotta: wordmark, numbers, links, footer → text-accent */
+  --color-accent-deep: #8a4126; /* hover/pressed accent, footer strip → bg-accent-deep */
+  --color-sage: #6b6b4c; /* olive: second heading colour, icon discs, line art → text-sage */
+
+  /* Fonts */
+  --font-*: initial;
+  --font-serif: 'Cormorant Garamond', ui-serif, Georgia, serif; /* headings → font-serif */
+  --font-script: 'Sacramento', ui-serif, cursive; /* hero tagline only → font-script */
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif; /* body/UI → font-sans */
+
+  /* Type helpers used by the .display / .heading / .label utilities */
+  --tracking-label: 0.22em; /* small-caps labels → tracking-label */
+  --leading-display: 0.92; /* display headings → leading-display */
+
+  /* Shape and layout */
+  --radius-btn: 3px; /* button corners → rounded-btn */
+  --radius-card: 8px; /* image cards → rounded-card */
+  --container-page: 1360px; /* page max width → max-w-page, used by .shell */
+
+  /* Motion: mirrors Framer Motion's [0.22, 1, 0.36, 1] → ease-calm */
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Slow rotation for the circular hero badge → animate-spin-slow */
+  --animate-spin-slow: spin-slow 40s linear infinite;
+
+  @keyframes spin-slow {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  /* Fallback smooth anchor scrolling before Lenis mounts; off for reduced
+     motion. Lenis needs native smooth scrolling off while it runs. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  html.lenis {
+    scroll-behavior: auto;
+  }
+
+  /* Keep section titles clear of the fixed 80px navbar when jumped to with
+     native scrolling. Lenis applies the same offset itself (NAV_OFFSET in
+     useLenis.js) and also reads scroll-margin, so it is zeroed under Lenis. */
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  html.lenis section[id] {
+    scroll-margin-top: 0;
+  }
+
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+  }
+
+  ::selection {
+    @apply bg-accent text-cream;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Named utilities
+--------------------------------------------------------------------------- */
+
+/* Centred page column: 1360px max, 20px gutters on mobile, 64px on desktop */
+@utility shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container-page);
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+
+  @media (width >= 64rem) {
+    padding-inline: 4rem;
+  }
+}
+
+/* Left padding that lines content up with .shell while the element's
+   background bleeds to the viewport edge (hero sand block). */
+@utility pl-shell {
+  padding-left: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-left: 2.5rem;
+  }
+
+  @media (width >= 64rem) {
+    padding-left: max(4rem, calc((100vw - var(--container-page)) / 2 + 4rem));
+  }
+}
+
+/* Huge light serif wordmark (hero). Size is set per use with text-[clamp()]. */
+@utility display {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  line-height: var(--leading-display);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+/* Section headings: serif caps, e.g. "PROJECTS" / "SKILLS" */
+@utility heading {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Small-caps sans label: eyebrows, project names, skill titles, buttons */
+@utility label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  line-height: 1.3;
+  text-transform: uppercase;
+
+  @media (width >= 48rem) {
+    font-size: 12px;
+  }
+}
+
+/* Hairline divider colour (ink at 15%); pair with border-t / border-b / border-l */
+@utility hairline {
+  border-color: color-mix(in oklab, var(--color-ink) 15%, transparent);
+}
+
+/* Visible keyboard focus ring in the accent colour */
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Cream focus ring for controls on the terracotta footer (overrides .focus-ring) */
+@utility focus-ring-light {
+  &:focus-visible {
+    outline: 2px solid var(--color-cream) !important;
+    outline-offset: 3px;
+  }
+}
+
+/* Below-the-fold sections: the browser skips their layout and paint until they
+   near the viewport. `auto` remembers the real height once rendered. */
+@utility defer-render {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1000px;
+}
