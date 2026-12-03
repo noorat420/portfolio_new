@@ -43,7 +43,7 @@ export const profile = {
   resume: '/NOORA_T_Resume.pdf',
   resumeFileName: 'NOORA_T_Resume.pdf', // name the browser saves the download as
 
-  portfolioUrl: null, // TODO: add once the site is deployed
+  portfolioUrl: 'https://portfolio-new-umber-two.vercel.app', // live site (also in index.html, sitemap.xml, robots.txt)
 
   // Socials. Icons: react-icons Lucide names. Entries with a null url are skipped.
   socials: [

@@ -27,7 +27,7 @@ Still open:
 - [x] Rotating badge text: using the draft "DEVELOPER · AI EVALUATOR ·"
 - [x] Quote text: using the draft (marked DRAFT in `sections.js`; edit any time) "I build software the way I evaluate it: carefully, against the guideline, with the user's intent in mind." Attribution: "Noora T"
 - [x] Corrected CV received (Meherzel listed once)
-- [ ] Portfolio URL for the footer (once deployed)
+- [x] Portfolio URL: https://portfolio-new-umber-two.vercel.app (footer, canonical, og:url)
 - [x] Old `hero-loop.mp4` + `hero-poster.webp` deleted (by you)
 
 ## Phase 1: Foundations
@@ -85,7 +85,7 @@ Still open:
 - [x] `ProjectCard.jsx`: image slot, title, category, summary, stack, live/repo links, highlights and stack tags (restyled `Tag.jsx`)
 - [x] `AnimatePresence` + `layout` filtering (reduced-motion safe)
 - [x] Direct load of `/projects` works in `npm run preview`
-- [ ] Direct load of `/projects` on a Vercel preview (`vercel.json` rewrite; not deployed yet)
+- [x] Direct load of `/projects` (and `/projects/`) works on the live Vercel site
 
 ## Phase 5: Cleanup
 
@@ -112,7 +112,7 @@ Still open:
   - /projects mobile: Performance 91, Accessibility 100, Best Practices 100, SEO 100
 - [ ] Mobile LCP target (< 2.5 s) not met: 84% of it is waiting for the JS bundle to run (client-rendered SPA on throttled mobile CPU). Options, if wanted: prerender the HTML at build time (biggest win), or trim Framer Motion with `LazyMotion`
 - [ ] Optional: responsive `srcset` (800w + 1600w) for project images (saves ~50 KB each on phones)
-- [ ] After deploying: og:url + og:image, sitemap, and direct load of `/projects` on Vercel
+- [x] After deploying: canonical + og:url, og:image (`public/og-image.jpg`, 1200×630 from the live hero), `sitemap.xml`, robots.txt Sitemap line; live site passes the routing, deep-link and CV checks
 - [x] `npm run lint` and `npm run build` pass
 
 ## Waiting on Noora (swap-in later)
@@ -122,4 +122,4 @@ Still open:
 - [x] Project images → `public/projects/meherzel.webp` (67 KB), `docappointment.webp` (60 KB); originals in `docs/source-images/`
 - [x] New favicon (`public/favicon.svg`: terracotta tile, cream serif N)
 - [ ] Third featured project (later): title, stack, summary, links, image
-- [ ] Portfolio URL
+- [x] Portfolio URL
